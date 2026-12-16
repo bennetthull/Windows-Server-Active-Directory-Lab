@@ -138,4 +138,4 @@ Additional screenshots and supporting evidence are organized in the `screenshots
 
 Building this environment provided hands-on experience deploying and administering a Windows domain from the ground up. It reinforced how Active Directory, DNS, DHCP, Group Policy, authentication, and file permissions work together in a managed network environment.
 
-The project also provided practical experience with configuration validation, PowerShell administration, and troubleshooting—skills directly applicable to entry-level IT support and junior systems administration roles.
+The project also provided practical experience with configuration validation, PowerShell administration, and troubleshooting. These are skills directly applicable to entry-level IT support and junior systems administration roles.
