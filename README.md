@@ -24,87 +24,118 @@ The lab was designed to simulate foundational tasks performed by IT support tech
 
 The server uses separate NAT and internal network adapters. The internal network provides communication between the domain controller and client.
 
-## Skills Demonstrated
+## Featured Technical Work
 
-### Active Directory
-- Installed and configured Active Directory Domain Services (AD DS).
-- Promoted Windows Server to a domain controller.
-- Created and organized Organizational Units (OUs).
-- Managed domain user accounts and security group membership.
-- Verified domain controller health and directory services.
+### 1. Virtual Infrastructure and Network Configuration
 
-### DNS and DHCP
-- Configured DNS for the Active Directory domain.
-- Verified hostname resolution using `nslookup`.
-- Installed and configured the DHCP Server role.
-- Created and activated a DHCP scope.
-- Configured DHCP DNS options and verified client lease information.
-
-### Group Policy
-- Used Group Policy Management to configure a drive-mapping policy.
-- Configured policy targeting for designated users.
-- Verified the mapped network drive on the client.
-
-### File Sharing and Permissions
-- Created a network file share.
-- Configured share and NTFS permissions.
-- Tested access using authorized and restricted accounts.
-- Verified successful access and expected access-denied behavior.
-
-### PowerShell and Troubleshooting
-- Used PowerShell to inspect network configuration and manage Active Directory objects.
-- Queried network adapters and domain information.
-- Used `dcdiag` to validate domain controller health.
-- Investigated directory service and replication-related diagnostic warnings.
-
-## Featured Screenshots
-
-### Lab Infrastructure
+**01 — VirtualBox Environment**
 
 ![VirtualBox environment](screenshots/featured/01-virtualbox-environment.png)
 
+The lab environment was built using Oracle VirtualBox, with separate virtual machines for the Windows Server and Windows 11 client. This provided an isolated environment for deploying and testing domain infrastructure.
+
+**02 — Server Network Configuration**
+
 ![Network configuration](screenshots/featured/02-network-configuration.png)
 
-### Windows Server and Active Directory
+Configured separate NAT and internal network adapters on the server. The internal adapter uses a static IP address of `192.168.10.10`, allowing the server to communicate with the client over the isolated lab network.
+
+### 2. Windows Server and Active Directory
+
+**03 — Active Directory Domain Services Installation**
 
 ![AD DS role installation](screenshots/featured/03-server-roles.png)
 
+Installed the Active Directory Domain Services (AD DS) server role. This prepared the server for promotion to a domain controller and deployment of the `lab.local` domain.
+
+**04 — Domain Controller Deployment**
+
 ![Domain controller deployment](screenshots/featured/04-domain-controller.png)
+
+Promoted DC01 to a domain controller and established the `lab.local` Active Directory domain. This created the centralized directory environment used for managing domain identities and resources.
+
+**05 — DNS Name Resolution**
 
 ![DNS validation](screenshots/featured/05-dns-validation.png)
 
+Used `nslookup` to verify DNS resolution for `dc01.lab.local`. The hostname successfully resolved to `192.168.10.10`, confirming that the client could locate the domain controller through DNS.
+
+**06 — Active Directory Organizational Units**
+
 ![Active Directory OU structure](screenshots/featured/06-active-directory-structure.png)
+
+Created and organized Organizational Units (OUs) within Active Directory. OUs provide a structured way to organize users and computers and support administrative delegation and Group Policy application.
+
+**07 — Security Group Management**
 
 ![Security group membership](screenshots/featured/07-user-and-group-management.png)
 
-### Group Policy and Administration
+Created and managed Active Directory security group membership. Security groups provide a centralized way to assign permissions to multiple users instead of configuring access individually.
+
+### 3. Group Policy and Resource Administration
+
+**08 — Group Policy Drive Mapping**
 
 ![Group Policy drive mapping configuration](screenshots/featured/08-group-policy-management.png)
 
+Configured a Group Policy drive-mapping preference through Group Policy Management. This demonstrates how administrators can centrally configure network resources for targeted users.
+
+**09 — Network Share and NTFS Permissions**
+
 ![File share and NTFS permissions](screenshots/featured/09-powershell-administration.png)
+
+Configured a network file share and its associated NTFS permissions. This demonstrates the relationship between shared-folder access and file-system permissions when controlling access to network resources.
+
+**10 — Domain Controller Health Validation**
 
 ![Domain controller advertising test](screenshots/featured/10-domain-validation.png)
 
-### File Sharing Validation
+Used the `dcdiag` diagnostic utility to validate domain controller health. DC01 successfully passed the Advertising test, verifying that it was advertising itself as a domain controller.
+
+### 4. File Sharing and Access Control Testing
+
+**11 — Successful Network Share Access**
 
 ![Successful network share access](screenshots/featured/11-successful-network-share-access.png)
 
+Tested access to the network share using an authorized domain account. Successful access confirmed that the configured permissions allowed the intended user to reach the shared resource.
+
+**12 — Restricted Network Share Access**
+
 ![Restricted network share access](screenshots/featured/12-restricted-network-share-access.png)
 
-## Project Goals and Takeaways
+Tested access using an account without the required permissions. Access was denied as expected, demonstrating that the configured access controls restricted unauthorized users.
 
-This lab provided hands-on experience with the deployment and administration of a Windows Server domain environment. It reinforced the relationship between Active Directory, DNS, DHCP, Group Policy, user authentication, and network resource permissions.
+## Additional Skills and Administration
 
-It also provided practical troubleshooting experience through configuration testing, PowerShell administration, and domain controller diagnostics.
+Beyond the featured screenshots, the lab included:
+
+- DHCP Server role installation and scope configuration.
+- DHCP DNS option configuration and client lease verification.
+- PowerShell-based network and Active Directory administration.
+- Active Directory computer-account organization.
+- Group Policy user targeting.
+- Domain user authentication testing.
+- FSMO role inspection and domain controller diagnostics.
+- Client-side verification of automatically mapped network drives.
+
+Additional screenshots and supporting evidence are organized in the `screenshots/additional/` directory.
 
 ## Technologies Used
 
 - Windows Server 2025
 - Windows 11 Education
+- Oracle VirtualBox
 - Active Directory Domain Services
 - DNS
 - DHCP
 - Group Policy Management
 - PowerShell
 - NTFS and Share Permissions
-- Oracle VirtualBox
+- `dcdiag` and `nslookup`
+
+## Project Takeaways
+
+Building this environment provided hands-on experience deploying and administering a Windows domain from the ground up. It reinforced how Active Directory, DNS, DHCP, Group Policy, authentication, and file permissions work together in a managed network environment.
+
+The project also provided practical experience with configuration validation, PowerShell administration, and troubleshooting—skills directly applicable to entry-level IT support and junior systems administration roles.
